@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chá da Noiva: Sra. Caparol - Dashboard de Gestão</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --terracota: #C05A3E;
+            --navy: #1B263B;
+            --bg-creme: #F9F7F5;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-creme); 
+            scroll-behavior: smooth;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Estilo para itens concluídos */
+        .completed-text { 
+            text-decoration: line-through; 
+            opacity: 0.5; 
+            color: #94a3b8;
+        }
+
+        /* Melhorias visuais nos cartões */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(192, 90, 62, 0.1);
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; }
+            .shadow-sm, .shadow-md { box-shadow: none !important; }
+            .container-main { max-width: 100% !important; border: none !important; }
+            .flex-col-print { display: block !important; }
+            aside { border: none !important; width: 100% !important; margin-top: 2rem; }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--terracota); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a64a32; }
+    </style>
+</head>
+<body class="text-slate-800 p-4 md:p-8 leading-relaxed">
+
+    <div class="max-w-7xl mx-auto bg-white shadow-md border border-slate-100 rounded-2xl overflow-hidden container-main">
+        
+        <!-- Cabeçalho de Luxo -->
+        <header class="bg-white border-b-4 border-[#C05A3E] p-8 md:p-12 text-center relative">
+            <div class="absolute top-6 right-8 flex gap-4 no-print">
+                <button onclick="window.print()" class="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#1B263B] hover:text-[#C05A3E] transition-all font-bold">
+                    <i data-lucide="printer" class="w-4 h-4"></i> Imprimir Guia
+                </button>
+            </div>
+
+            <div class="flex justify-center mb-6">
+                <div class="p-3 rounded-full bg-[#F9F7F5] border border-[#C05A3E]/20">
+                    <i data-lucide="heart" class="text-[#C05A3E] w-10 h-10 fill-[#C05A3E]/10"></i>
+                </div>
+            </div>
+            
+            <h1 class="font-serif text-4xl md:text-6xl text-[#C05A3E] mb-3 italic font-bold">
+                Chá da Noiva: Sra. Caparol
+            </h1>
+            <p class="text-[#1B263B] font-light text-lg md:text-xl tracking-[0.3em] uppercase mb-10">
+                Organização: Thaís Vamture & Maria Júlia
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[#1B263B] font-semibold border-t border-slate-100 pt-10 uppercase tracking-widest">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="p-2 rounded-lg bg-slate-50 text-[#C05A3E] group-hover:bg-[#C05A3E] group-hover:text-white transition-colors">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                    </div>
+                    <span>Data: 21 / 02 / 2026</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="p-2 rounded-lg bg-slate-50 text-[#C05A3E] group-hover:bg-[#C05A3E] group-hover:text-white transition-colors">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <span class="max-w-[220px]">Grã Parque Condomínio – Capela</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="p-2 rounded-lg bg-slate-50 text-[#C05A3E] group-hover:bg-[#C05A3E] group-hover:text-white transition-colors">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <span>Status: D-27 (Hoje)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Painel de Progresso Centralizado -->
+        <div class="bg-[#1B263B] px-10 py-3 flex justify-between items-center text-white text-[11px] uppercase tracking-[0.2em] font-bold">
+            <span class="flex items-center gap-2">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#C05A3E]"></i> 
+                Estado do Planeamento
+            </span>
+            <span id="progress-text">0% Concluído</span>
+        </div>
+        <div class="h-2 bg-slate-100 w-full">
+            <div id="progress-bar" class="h-full bg-[#C05A3E] transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(192,90,62,0.4)]" style="width: 0%"></div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row flex-col-print">
+            
+            <!-- Conteúdo Principal -->
+            <main class="flex-1 p-6 md:p-10">
+                <div id="tasks-container" class="space-y-16">
+                    <!-- Gerado dinamicamente -->
+                </div>
+
+                <!-- Quadro de Convidadas (Interativo) -->
+                <section class="mt-16 bg-white rounded-2xl border-2 border-slate-50 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="bg-[#F9F7F5] p-8 border-b border-[#C05A3E]/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-white rounded-xl shadow-sm text-[#C05A3E]">
+                                <i data-lucide="user-check" class="w-6 h-6"></i>
+                            </div>
+                            <h2 class="font-serif text-3xl text-[#1B263B]">Checklist de Convidadas</h2>
+                        </div>
+                        <div class="flex items-center gap-3 bg-[#1B263B] text-white px-5 py-2 rounded-full shadow-lg">
+                            <i data-lucide="users" class="w-4 h-4 text-[#C05A3E]"></i>
+                            <span id="guest-count" class="text-xs font-bold uppercase tracking-widest">0 / 23 Presentes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div id="guest-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-10 gap-y-5">
+                            <!-- Gerado dinamicamente -->
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-50/50 p-5 border-t border-slate-100 text-center italic">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-[0.2em] font-medium">
+                            Toque no nome para confirmar a presença no evento.
+                        </p>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Barra Lateral de Compras (Cardápio) -->
+            <aside class="w-full lg:w-[400px] bg-[#F9F7F5] p-8 md:p-10 border-l border-slate-100 no-print">
+                <div class="sticky top-10">
+                    <div class="flex items-center gap-4 mb-10">
+                        <div class="p-2 bg-[#1B263B] rounded-lg text-white">
+                            <i data-lucide="shopping-basket" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="font-serif text-3xl text-[#1B263B]">Compras</h2>
+                    </div>
+                    
+                    <div id="shopping-container" class="space-y-10">
+                        <!-- Gerado dinamicamente -->
+                    </div>
+
+                    <div class="p-8 bg-white border border-[#C05A3E]/10 rounded-2xl text-center shadow-sm mt-16 group hover:border-[#C05A3E]/30 transition-all">
+                        <p class="text-[#1B263B] text-[11px] uppercase font-bold tracking-[0.3em] leading-relaxed mb-1">
+                            Sra. Caparol 2026
+                        </p>
+                        <p class="text-[#C05A3E] text-[10px] uppercase font-medium opacity-80 italic">
+                            Lista de Insumos & Buffet
+                        </p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="bg-white border-t border-slate-100 p-10 text-center">
+            <p class="text-[#1B263B] text-[11px] uppercase tracking-[0.6em] font-bold opacity-30 mb-4">
+                Gestão Estratégica do Evento
+            </p>
+            <div class="flex justify-center items-center gap-8 text-[10px] text-slate-400 font-bold uppercase tracking-widest">
+                <span class="hover:text-[#C05A3E] transition-colors cursor-default">Harmonia</span>
+                <span class="text-[#C05A3E]">•</span>
+                <span class="hover:text-[#C05A3E] transition-colors cursor-default">Comunhão</span>
+                <span class="text-[#C05A3E]">•</span>
+                <span class="hover:text-[#C05A3E] transition-colors cursor-default">Memórias</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts de Funcionalidade -->
+    <script>
+        // Base de Dados Centralizada
+        const store = {
+            tasks: {
+                'Tarefas de Thaís Vamture (Buffet / Mensagens)': [
+                    { id: 1, text: '26/01 - Definir cardápio final e fornecedores', completed: true, responsible: 'Thaís' },
+                    { id: 2, text: '30/01 - Comprar itens decor Country Clássico', completed: false, responsible: 'Thaís' },
+                    { id: 4, text: '10/02 - Comprar bebidas (Espumante, Sucos)', completed: false, responsible: 'Thaís' },
+                    { id: 901, text: '12/02 - Criar playlist temática (4h de evento)', completed: false, responsible: 'Thaís' },
+                    { id: 5, text: '15/02 - Enviar Localização e Dress Code no grupo', completed: false, responsible: 'Thaís' },
+                    { id: 6, text: '20/02 - Check-in com buffet e entrega de insumos', completed: false, responsible: 'Thaís' },
+                    { id: 8, text: '21/02 - Montagem técnica da mesa de buffet', completed: false, responsible: 'Thaís' },
+                    { id: 904, text: '21/02 - Preparação final de comidas e bebidas', completed: false, responsible: 'Thaís' },
+                    { id: 900, text: '21/02 - Registo em vídeo de todo o evento', completed: false, responsible: 'Thaís' },
+                    { id: 16, text: '22/02 - Pós-evento: Envio de fotos e obrigado', completed: false, responsible: 'Thaís' }
+                ],
+                'Tarefas de Maria Júlia (Gestão / Jogos)': [
+                    { id: 9, text: '25/01 - Reunião de alinhamento com a Noiva', completed: true, responsible: 'Maria Júlia' },
+                    { id: 12, text: '25/01 - Fechamento oficial da lista RSVP', completed: false, responsible: 'Maria Júlia' },
+                    { id: 10, text: '28/01 - Criar roteiro detalhado de jogos', completed: false, responsible: 'Maria Júlia' },
+                    { id: 902, text: '01/02 - Organizar Kit Higiene e Logística', completed: false, responsible: 'Maria Júlia' },
+                    { id: 13, text: '18/02 - Impressão de materiais para jogos', completed: false, responsible: 'Maria Júlia' },
+                    { id: 7, text: '21/02 - Montagem da Decoração na Capela', completed: false, responsible: 'Maria Júlia' },
+                    { id: 14, text: '21/02 - Condução e abertura do cronograma', completed: false, responsible: 'Maria Júlia' },
+                    { id: 15, text: '21/02 - Encerramento e entrega de lembranças', completed: false, responsible: 'Maria Júlia' }
+                ],
+                'Diário de Mensagens (Foco Engagement)': [
+                    { id: 101, text: '25/01 - Mensagem 01: Contagem, convite e avisos', completed: true },
+                    { id: 102, text: '26/01 - Comunicado: Arrecadação (R$50,00)', completed: false },
+                    { id: 103, text: '27/01 - Mensagem 03: Spoiler da Playlist', completed: false },
+                    { id: 104, text: '28/01 - Lembrete: Prazo Arrecadação (15/02)', completed: false },
+                    { id: 105, text: '29/01 - Mensagem 05: Foto antiga da noiva', completed: false },
+                    { id: 106, text: '30/01 - Mensagem 06: Dica sobre o menu', completed: false },
+                    { id: 107, text: '31/01 - Mensagem 07: Foto dos preparativos', completed: false },
+                    { id: 108, text: '01/02 - Mensagem 08: Faltam 20 dias!', completed: false },
+                    { id: 109, text: '02/02 - Mensagem 09: Enquete primeiro encontro', completed: false },
+                    { id: 110, text: '03/02 - Mensagem 10: Dica acessório country', completed: false },
+                    { id: 119, text: '12/02 - Dica maquilhagem para o casamento', completed: false },
+                    { id: 122, text: '15/02 - Hoje é o último dia para arrecadação', completed: false },
+                    { id: 128, text: '21/02 - Mensagem: CHEGOU O DIA DA SRA. CAPAROL!', completed: false }
+                ]
+            },
+            shopping: {
+                'Bebidas & Cafetaria': [
+                    { id: 301, text: 'Café Premium', completed: false },
+                    { id: 302, text: 'Chá de Hortelã e Mate', completed: false },
+                    { id: 303, text: 'Suco Abacaxi com Hortelã', completed: false },
+                    { id: 304, text: 'Suco de Morango Natural', completed: false },
+                    { id: 305, text: 'Água Aromatizada (Citrus/Ervas)', completed: false },
+                    { id: 306, text: 'Espumante Gelado', completed: false }
+                ],
+                'Finger Foods & Salgados': [
+                    { id: 401, text: 'Mini sanduíches de frango', completed: false },
+                    { id: 402, text: 'Mini misto (Presunto/Queijo)', completed: false },
+                    { id: 403, text: 'Torradinhas com Patê Gourmet', completed: false },
+                    { id: 404, text: 'Seleção de Salgadinhos fritos', completed: false },
+                    { id: 405, text: 'Tábua de Frios da Padaria', completed: false }
+                ],
+                'Doces & Confeitaria': [
+                    { id: 501, text: 'Brigadeiros e Beijinhos Rústicos', completed: false },
+                    { id: 502, text: '20 Mini Cupcakes Decorados', completed: false },
+                    { id: 503, text: 'Bolo Seco de Chocolate', completed: false },
+                    { id: 504, text: 'Bolo Seco de Laranja', completed: false }
+                ],
+                'Hortifruti (Frutas Frescas)': [
+                    { id: 601, text: 'Melancia', completed: false }, 
+                    { id: 602, text: 'Cereja', completed: false },
+                    { id: 603, text: 'Uva Sem Grainha', completed: false }, 
+                    { id: 604, text: 'Maçã', completed: false },
+                    { id: 605, text: 'Morango Premium', completed: false }, 
+                    { id: 606, text: 'Manga Doce', completed: false },
+                    { id: 607, text: 'Kiwi', completed: false }
+                ]
+            },
+            guests: [
+                "Thais Vamture", "Maria Julia", "Andreza", "Heloisa", "Joyce Camilo", 
+                "Raquel Ribeiro", "Tia Lucia", "Rosana", "Pastora da Ana Lucia", 
+                "Talia", "Gabriela", "Heloise", "Maiara", "Ana Paula", "Tia Jéssica", 
+                "Natasha", "Regiane", "Tia Daiane", "Luana Prado", "Luiza Silvestre",
+                "Rita", "Natalia", "Viviane"
+            ].map((name, idx) => ({ id: 700 + idx, name, completed: false }))
+        };
+
+        // Renderização das Tarefas
+        function renderTasks() {
+            const container = document.getElementById('tasks-container');
+            container.innerHTML = '';
+            
+            Object.entries(store.tasks).forEach(([category, items]) => {
+                const isMsg = category.includes('Mensagens');
+                const section = document.createElement('section');
+                
+                let icon = 'flower-2';
+                if(category.includes('Maria')) icon = 'users';
+                if(isMsg) {
+                    icon = 'message-circle';
+                    section.className = 'bg-[#F9F7F5]/80 p-8 rounded-2xl border-2 border-dashed border-[#1B263B]/5';
+                }
+
+                section.innerHTML = `
+                    <div class="flex items-center gap-4 mb-8 pb-3 border-b-2 border-[#C05A3E]/20">
+                        <div class="p-2 bg-white rounded-lg text-[#C05A3E] shadow-sm">
+                            <i data-lucide="${icon}" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="font-serif text-2xl md:text-3xl text-[#1B263B]">${category}</h2>
+                    </div>
+                    <div class="grid ${isMsg ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6' : 'grid-cols-1 gap-4'}">
+                        ${items.map(item => `
+                            <div onclick="toggleItem('tasks', '${category}', ${item.id})" class="group flex items-center justify-between p-4 rounded-xl hover:bg-white hover:shadow-md transition-all cursor-pointer border border-transparent hover:border-[#C05A3E]/10 glass-card">
+                                <div class="flex items-start gap-4 overflow-hidden">
+                                    <span class="shrink-0 mt-0.5">
+                                        <i data-lucide="${item.completed ? 'check-circle-2' : 'circle'}" class="w-[20px] h-[20px] ${item.completed ? 'text-[#1B263B]' : 'text-slate-300 group-hover:text-[#C05A3E]'}"></i>
+                                    </span>
+                                    <span class="text-sm font-medium ${item.completed ? 'completed-text' : 'text-slate-700'}">${item.text}</span>
+                                </div>
+                                ${item.responsible ? `
+                                    <span class="text-[9px] font-bold text-[#1B263B]/40 uppercase tracking-tighter ml-3 shrink-0 bg-slate-100/50 px-2 py-1 rounded-md">
+                                        ${item.responsible.split(' ')[0]}
+                                    </span>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(section);
+            });
+            lucide.createIcons();
+            updateProgress();
+        }
+
+        // Renderização das Convidadas
+        function renderGuests() {
+            const list = document.getElementById('guest-list');
+            list.innerHTML = store.guests.map((guest, index) => `
+                <div onclick="toggleItem('guests', null, ${guest.id})" class="flex items-center gap-4 p-3 border-b border-slate-50 hover:bg-[#F9F7F5] rounded-xl transition-all group cursor-pointer">
+                    <div class="shrink-0 transition-transform group-active:scale-90">
+                        <i data-lucide="${guest.completed ? 'check-circle-2' : 'circle'}" class="w-5 h-5 ${guest.completed ? 'text-[#1B263B]' : 'text-slate-200'}"></i>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-[#C05A3E] font-serif font-bold italic opacity-20 group-hover:opacity-100 text-xs shrink-0 w-5 transition-opacity">
+                            ${String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span class="text-slate-600 font-semibold tracking-wide uppercase text-[11px] ${guest.completed ? 'completed-text' : ''}">
+                            ${guest.name}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+            
+            const presentCount = store.guests.filter(g => g.completed).length;
+            document.getElementById('guest-count').innerText = `${presentCount} / ${store.guests.length} Presentes`;
+            lucide.createIcons();
+        }
+
+        // Renderização do Checklist de Compras
+        function renderShopping() {
+            const container = document.getElementById('shopping-container');
+            container.innerHTML = Object.entries(store.shopping).map(([category, items]) => {
+                let icon = 'coffee';
+                if(category.includes('Finger')) icon = 'utensils';
+                if(category.includes('Doces')) icon = 'cake';
+                if(category.includes('Hortifruti')) icon = 'apple';
+
+                return `
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 border-b border-[#C05A3E]/20 pb-2">
+                            <i data-lucide="${icon}" class="w-4 h-4 text-[#C05A3E]"></i>
+                            <h3 class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B263B]">${category}</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-2">
+                            ${items.map(item => `
+                                <div onclick="toggleItem('shopping', '${category}', ${item.id})" class="flex items-center gap-3 p-2 cursor-pointer group hover:bg-white rounded-lg transition-colors">
+                                    <i data-lucide="${item.completed ? 'check-circle-2' : 'circle'}" class="w-4 h-4 ${item.completed ? 'text-[#1B263B]' : 'text-slate-300 group-hover:text-[#C05A3E]'}"></i>
+                                    <span class="text-[12px] leading-tight font-medium ${item.completed ? 'completed-text' : 'text-slate-600'}">${item.text}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // Função de Toggle (Comutação de Estado)
+        function toggleItem(type, category, id) {
+            if (type === 'tasks') {
+                store.tasks[category] = store.tasks[category].map(i => i.id === id ? {...i, completed: !i.completed} : i);
+                renderTasks();
+            } else if (type === 'guests') {
+                store.guests = store.guests.map(i => i.id === id ? {...i, completed: !i.completed} : i);
+                renderGuests();
+            } else if (type === 'shopping') {
+                store.shopping[category] = store.shopping[category].map(i => i.id === id ? {...i, completed: !i.completed} : i);
+                renderShopping();
+            }
+        }
+
+        // Atualização da Barra de Progresso
+        function updateProgress() {
+            const allTasks = Object.values(store.tasks).flat();
+            const completedCount = allTasks.filter(t => t.completed).length;
+            const percentage = Math.round((completedCount / allTasks.length) * 100);
+            
+            const bar = document.getElementById('progress-bar');
+            const text = document.getElementById('progress-text');
+            
+            bar.style.width = percentage + '%';
+            text.innerText = percentage + '% Concluído';
+        }
+
+        // Inicialização
+        window.onload = () => {
+            renderTasks();
+            renderGuests();
+            renderShopping();
+            console.log("Dashboard Sra. Caparol inicializado com sucesso.");
+        };
+    </script>
+</body>
+</html>
